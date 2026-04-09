@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The History of OpenSSL</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo"><i class="fas fa-lock"></i> OpenSSL History</a>
+      <div class="nav-links">
+        <a href="#timeline">Timeline</a>
+        <a href="#vulnerabilities">Vulnerabilities</a>
+        <a href="#features">Features</a>
+        <button id="theme-toggle" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+      </div>
+      <button id="mobile-menu" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <header id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1>The History of <span class="highlight">OpenSSL</span></h1>
+      <p class="subtitle">From 1998 to 2026 &mdash; Securing the Internet, One Handshake at a Time</p>
+      <a href="#timeline" class="cta-btn">Explore the Timeline <i class="fas fa-arrow-down"></i></a>
+    </div>
+    <div class="scroll-indicator">
+      <div class="mouse"><div class="wheel"></div></div>
+    </div>
+  </header>
+
+  <section id="stats">
+    <div class="container stats-grid">
+      <div class="stat-card" data-count="28">
+        <i class="fas fa-calendar-alt"></i>
+        <span class="stat-number">0</span>
+        <span class="stat-label">Years of Development</span>
+      </div>
+      <div class="stat-card" data-count="500">
+        <i class="fas fa-users"></i>
+        <span class="stat-number">0</span>
+        <span class="stat-label">Contributors</span>
+      </div>
+      <div class="stat-card" data-count="66">
+        <i class="fas fa-globe"></i>
+        <span class="stat-number">0</span>
+        <span class="stat-label">% of Web Servers</span>
+      </div>
+      <div class="stat-card" data-count="350">
+        <i class="fas fa-bug"></i>
+        <span class="stat-number">0</span>
+        <span class="stat-label">CVEs Addressed</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="container">
+      <h2 class="section-title">Timeline</h2>
+      <p class="section-subtitle">Key milestones in OpenSSL's journey</p>
+      <div class="timeline">
+
+        <div class="timeline-item" data-year="1998">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-date">December 1998</span>
+            <h3>OpenSSL 0.9.0 Released</h3>
+            <p>OpenSSL was forked from SSLeay by Eric A. Young and Tim J. Hudson. The OpenSSL project launched as a collaborative, open-source implementation of the SSL and TLS protocols, providing a robust cryptographic library for the internet.</p>
+            <span class="tag tag-release">Release</span>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-year="2000">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-date">2000</span>
+            <h3>OpenSSL 0.9.5 &ndash; 0.9.6</h3>
+            <p>Introduced improved TLS 1.0 support, engine framework for hardware acceleration, and significant API stabilization. Adoption grew rapidly as Apache web servers integrated OpenSSL by default.</p>
+            <span class="tag tag-release">Release</span>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-year="2005">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-date">2005</span>
+            <h3>OpenSSL 0.9.8 &ndash; The Stability Era</h3>
+            <p>A long-lived release series that became the backbone of internet security for nearly a decade. Added support for SHA-256/384/512, elliptic curve cryptography (ECC), and numerous performance optimizations.</p>
+            <span class="tag tag-release">Release</span>
+            <span class="tag tag-milestone">Milestone</span>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-year="2010">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-date">March 2010</span>
+            <h3>OpenSSL 1.0.0 Released</h3>
+            <p>First major version bump in over a decade. Brought CMS (Cryptographic Message Syntax) support, improved FIPS module, and laid groundwork for modern TLS implementations.</p>
+            <span class="tag tag-release">Release</span>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-year="2014" id="heartbleed-event">
+          <div class="timeline-dot dot-critical"></div>
+          <div class="timeline-card card-critical">
+            <span class="timeline-date">April 2014</span>
+            <h3><i class="fas fa-heart-crack"></i> Heartbleed (CVE-2014-0160)</h3>
+            <p>A catastrophic buffer over-read vulnerability in the TLS heartbeat extension. Affected an estimated 17% of all SSL servers (around 500,000 web servers). Allowed attackers to read up to 64KB of server memory per request, potentially exposing private keys, passwords, and session tokens.</p>
+            <div class="code-block">
+              <code>/* The vulnerable code in t1_lib.c */
+memcpy(bp, pl, payload);  /* No bounds check! */</code>
+            </div>
+            <span class="tag tag-critical">Critical CVE</span>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-year="2014b">
+          <div class="timeline-dot dot-critical"></div>
+          <div class="timeline-card card-warning">
+            <span class="timeline-date">October 2014</span>
+            <h3>POODLE Attack (CVE-2014-3566)</h3>
+            <p>Padding Oracle On Downgraded Legacy Encryption &mdash; exploited a flaw in SSL 3.0's CBC mode padding. Forced the industry to finally deprecate SSL 3.0 and accelerated migration to TLS 1.2.</p>
+            <span class="tag tag-critical">Critical CVE</span>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-year="2015">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-date">January 2015</span>
+            <h3>OpenSSL 1.0.2 &ndash; LTS Release</h3>
+            <p>First official Long-Term Support release. Added support for TLS 1.2, Certificate Transparency, ALPN (Application-Layer Protocol Negotiation), and improved the FIPS module. This release powered much of the internet through 2019.</p>
+            <span class="tag tag-release">Release</span>
+            <span class="tag tag-milestone">Milestone</span>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-year="2016">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-date">August 2016</span>
+            <h3>OpenSSL 1.1.0 &ndash; Major Rewrite</h3>
+            <p>Massive internal restructuring: opaque data structures, new threading model, improved API design, and deprecation of many legacy interfaces. Represented the most significant architectural change since the project's inception.</p>
+            <span class="tag tag-release">Release</span>
+            <span class="tag tag-milestone">Milestone</span>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-year="2018">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-date">September 2018</span>
+            <h3>OpenSSL 1.1.1 &ndash; TLS 1.3 Support</h3>
+            <p>Landmark release adding full TLS 1.3 support (RFC 8446), bringing faster handshakes, improved security, and forward secrecy by default. Also an LTS release supported until September 2023.</p>
+            <span class="tag tag-release">Release</span>
+            <span class="tag tag-milestone">Milestone</span>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-year="2021">
+          <div class="timeline-dot dot-major"></div>
+          <div class="timeline-card card-highlight">
+            <span class="timeline-date">September 2021</span>
+            <h3>OpenSSL 3.0.0 &ndash; New Era</h3>
+            <p>Complete overhaul with the new Provider architecture, replacing the legacy ENGINE API. Introduced a modular, pluggable cryptographic backend, new FIPS 140-2 validated provider, and re-licensed under Apache License 2.0.</p>
+            <div class="code-block">
+              <code>/* New Provider API in OpenSSL 3.0 */
+OSSL_PROVIDER *fips = OSSL_PROVIDER_load(NULL, "fips");
+OSSL_PROVIDER *base = OSSL_PROVIDER_load(NULL, "base");</code>
+            </div>
+            <span class="tag tag-release">Release</span>
+            <span class="tag tag-milestone">Milestone</span>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-year="2022">
+          <div class="timeline-dot dot-critical"></div>
+          <div class="timeline-card card-warning">
+            <span class="timeline-date">November 2022</span>
+            <h3>CVE-2022-3602 &amp; CVE-2022-3786</h3>
+            <p>Buffer overflows in X.509 certificate verification related to punycode handling. Initially rated CRITICAL (downgraded to HIGH). First critical-rated vulnerability since Heartbleed, causing widespread concern before the downgrade.</p>
+            <span class="tag tag-critical">High CVE</span>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-year="2023">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-date">2023 &ndash; 2024</span>
+            <h3>OpenSSL 3.1 &amp; 3.2</h3>
+            <p>Continued refinement of the 3.x series with performance improvements, post-quantum cryptography preparations, QUIC protocol support for HTTP/3, and enhanced platform support including better ARM and RISC-V optimizations.</p>
+            <span class="tag tag-release">Release</span>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-year="2025">
+          <div class="timeline-dot dot-major"></div>
+          <div class="timeline-card card-highlight">
+            <span class="timeline-date">2025 &ndash; 2026</span>
+            <h3>OpenSSL 3.3+ &amp; Post-Quantum Era</h3>
+            <p>Integration of NIST-standardized post-quantum algorithms (ML-KEM, ML-DSA), preparing the cryptographic infrastructure for the quantum computing age. Continued QUIC improvements and API modernization.</p>
+            <span class="tag tag-release">Release</span>
+            <span class="tag tag-milestone">Milestone</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="vulnerabilities">
+    <div class="container">
+      <h2 class="section-title">Notable Vulnerabilities</h2>
+      <p class="section-subtitle">Security incidents that shaped OpenSSL and internet security</p>
+      <div class="vuln-grid">
+
+        <div class="vuln-card severity-critical">
+          <div class="vuln-header">
+            <span class="severity-badge critical">CRITICAL</span>
+            <span class="vuln-year">2014</span>
+          </div>
+          <h3><i class="fas fa-heart-crack"></i> Heartbleed</h3>
+          <p class="vuln-cve">CVE-2014-0160</p>
+          <p>Buffer over-read in TLS heartbeat extension. Allowed remote attackers to read 64KB of process memory, potentially exposing private keys and user data.</p>
+          <div class="vuln-impact">
+            <strong>Impact:</strong> ~500,000 servers affected. Led to mass certificate revocations and the creation of the Core Infrastructure Initiative.
+          </div>
+        </div>
+
+        <div class="vuln-card severity-high">
+          <div class="vuln-header">
+            <span class="severity-badge high">HIGH</span>
+            <span class="vuln-year">2014</span>
+          </div>
+          <h3><i class="fas fa-dog"></i> POODLE</h3>
+          <p class="vuln-cve">CVE-2014-3566</p>
+          <p>Padding oracle attack on SSL 3.0. Exploited CBC mode padding to decrypt HTTPS traffic one byte at a time.</p>
+          <div class="vuln-impact">
+            <strong>Impact:</strong> Forced deprecation of SSL 3.0 across all major browsers and servers.
+          </div>
+        </div>
+
+        <div class="vuln-card severity-high">
+          <div class="vuln-header">
+            <span class="severity-badge high">HIGH</span>
+            <span class="vuln-year">2015</span>
+          </div>
+          <h3><i class="fas fa-ghost"></i> FREAK</h3>
+          <p class="vuln-cve">CVE-2015-0204</p>
+          <p>Factoring RSA Export Keys &mdash; allowed man-in-the-middle attackers to force a downgrade to weak 512-bit export-grade RSA keys, a relic of 1990s US crypto export restrictions.</p>
+          <div class="vuln-impact">
+            <strong>Impact:</strong> Demonstrated the long-term danger of maintaining backwards compatibility with intentionally weakened cryptography.
+          </div>
+        </div>
+
+        <div class="vuln-card severity-high">
+          <div class="vuln-header">
+            <span class="severity-badge high">HIGH</span>
+            <span class="vuln-year">2016</span>
+          </div>
+          <h3><i class="fas fa-water"></i> DROWN</h3>
+          <p class="vuln-cve">CVE-2016-0800</p>
+          <p>Decrypting RSA with Obsolete and Weakened eNcryption. Cross-protocol attack using SSLv2 to break TLS connections, even on servers that had SSLv2 disabled.</p>
+          <div class="vuln-impact">
+            <strong>Impact:</strong> ~33% of HTTPS servers were vulnerable. SSLv2 support was finally removed entirely.
+          </div>
+        </div>
+
+        <div class="vuln-card severity-medium">
+          <div class="vuln-header">
+            <span class="severity-badge medium">MEDIUM</span>
+            <span class="vuln-year">2017</span>
+          </div>
+          <h3><i class="fas fa-robot"></i> ROBOT</h3>
+          <p class="vuln-cve">CVE-2017-13099</p>
+          <p>Return Of Bleichenbacher's Oracle Threat. Revived a 19-year-old RSA padding oracle attack against modern TLS implementations.</p>
+          <div class="vuln-impact">
+            <strong>Impact:</strong> Accelerated deprecation of RSA key exchange in favor of (EC)DHE-based key agreement.
+          </div>
+        </div>
+
+        <div class="vuln-card severity-high">
+          <div class="vuln-header">
+            <span class="severity-badge high">HIGH</span>
+            <span class="vuln-year">2022</span>
+          </div>
+          <h3><i class="fas fa-certificate"></i> Punycode Overflow</h3>
+          <p class="vuln-cve">CVE-2022-3602</p>
+          <p>Buffer overflow in X.509 certificate name constraint checking involving punycode-encoded internationalized domain names. Initially announced as CRITICAL severity.</p>
+          <div class="vuln-impact">
+            <strong>Impact:</strong> Downgraded from CRITICAL to HIGH after analysis showed exploitation was limited by stack protections on most platforms.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <h2 class="section-title">Evolution of Features</h2>
+      <p class="section-subtitle">How OpenSSL's capabilities have grown over the decades</p>
+      <div class="features-grid">
+
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-key"></i></div>
+          <h3>Cryptographic Algorithms</h3>
+          <ul>
+            <li><strong>1998:</strong> DES, 3DES, RC4, MD5, SHA-1, RSA</li>
+            <li><strong>2005:</strong> AES, SHA-256/512, ECDSA, ECDH</li>
+            <li><strong>2018:</strong> ChaCha20-Poly1305, Ed25519, X25519</li>
+            <li><strong>2021:</strong> Provider-based algorithm loading</li>
+            <li><strong>2025:</strong> ML-KEM, ML-DSA (post-quantum)</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-code"></i></div>
+          <h3>API Evolution</h3>
+          <ul>
+            <li><strong>0.9.x:</strong> Direct struct access, global state</li>
+            <li><strong>1.0.x:</strong> Partial opacification, ENGINE API</li>
+            <li><strong>1.1.x:</strong> Opaque structures, new threading</li>
+            <li><strong>3.0.x:</strong> Provider API, library context</li>
+            <li><strong>3.2+:</strong> QUIC API, async I/O</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-shield-halved"></i></div>
+          <h3>Protocol Support</h3>
+          <ul>
+            <li><strong>SSL 2.0/3.0:</strong> Deprecated and removed</li>
+            <li><strong>TLS 1.0/1.1:</strong> Deprecated in 3.0</li>
+            <li><strong>TLS 1.2:</strong> Default minimum in modern builds</li>
+            <li><strong>TLS 1.3:</strong> Full support since 1.1.1</li>
+            <li><strong>QUIC:</strong> Supported from 3.2+</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+          <h3>Performance</h3>
+          <ul>
+            <li><strong>Hardware:</strong> AES-NI, AVX2/512, ARM NEON</li>
+            <li><strong>Assembly:</strong> Hand-optimized for x86, ARM, RISC-V</li>
+            <li><strong>Threading:</strong> Fine-grained locking (1.1.0+)</li>
+            <li><strong>Zero-copy:</strong> Kernel TLS offload support</li>
+            <li><strong>QUIC:</strong> Reduced handshake latency</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4><i class="fas fa-lock"></i> OpenSSL History</h4>
+          <p>An informational site documenting the history and evolution of one of the most critical open-source projects in internet security.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Official Resources</h4>
+          <ul>
+            <li><a href="https://www.openssl.org/" target="_blank" rel="noopener">OpenSSL.org</a></li>
+            <li><a href="https://www.openssl.org/docs/" target="_blank" rel="noopener">Documentation</a></li>
+            <li><a href="https://github.com/openssl/openssl" target="_blank" rel="noopener">GitHub Repository</a></li>
+            <li><a href="https://www.openssl.org/news/vulnerabilities.html" target="_blank" rel="noopener">Security Advisories</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Related Projects</h4>
+          <ul>
+            <li><a href="https://www.libressl.org/" target="_blank" rel="noopener">LibreSSL</a></li>
+            <li><a href="https://boringssl.googlesource.com/boringssl/" target="_blank" rel="noopener">BoringSSL</a></li>
+            <li><a href="https://github.com/rustls/rustls" target="_blank" rel="noopener">Rustls</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 OpenSSL History Project. This site is for educational purposes only.</p>
+        <p><a href="https://github.com/bot/openssl-history" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+  <script src="script.js"></script>
+</body>
+</html>
